@@ -61,7 +61,7 @@ const email = 'cristiansg.dev@gmail.com';
     background: radial-gradient(circle, color-mix(in srgb, var(--mauve) 40%, transparent), transparent 65%);
     filter: blur(30px); pointer-events: none;
   }
-  .cta > * { position: relative; }
+  .cta > *:not(.cta-glow) { position: relative; }
   .contact-title { font-size: clamp(2.8rem, 8vw, 6rem); font-weight: 400; line-height: 0.98; margin-bottom: 1.5rem; }
   .italic { font-style: italic; }
   .contact-sub { color: var(--subtext1); font-size: 1.1rem; line-height: 1.75; margin-bottom: 2.25rem; max-width: 34rem; }
