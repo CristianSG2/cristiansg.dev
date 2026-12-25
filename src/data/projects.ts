@@ -78,7 +78,7 @@ export const projects: Project[] = [
     name: 'Efeméride Diaria',
     tagline: 'Cada día un evento histórico. Adivina el año.',
     description:
-      'Juego web diario al estilo Wordle: un evento histórico real con foto y pista, y tienes que adivinar el año. El contenido se renueva solo cada día, sin intervención manual y sin base de datos.',
+      'Juego web diario al estilo Wordle: un evento histórico real con foto y pista, teniendo que adivinarse el año. El contenido se renueva solo cada día, sin intervención manual y sin base de datos.',
     demo: 'https://efemeride.cristiansg.dev',
     repo: 'https://github.com/CristianSG2/efemeride',
     accent: 'yellow',
