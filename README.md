@@ -4,15 +4,15 @@
 [![CSS](https://img.shields.io/badge/CSS-Catppuccin-CBA6F7?logo=css&logoColor=white)](https://catppuccin.com)
 [![Vercel](https://img.shields.io/badge/Vercel-deploy-000000?logo=vercel&logoColor=white)](https://vercel.com)
 
-Portfolio personal de [Cristian Sánchez Gutiérrez](https://cristiansg.dev) — Junior Web Developer con experiencia full-stack en PHP/Laravel y React/TypeScript.
+Portfolio personal de [Cristian Sánchez Gutiérrez](https://cristiansg.dev). Junior Web Developer con experiencia full-stack en PHP/Laravel y React/TypeScript.
 
 ![Hero de cristiansg.dev](docs/screenshots/hero.png)
 
 ## Stack
 
-- **[Astro](https://astro.build)** — generación estática
-- **CSS** — estilos con paleta Catppuccin Mocha/Latte
-- **Vercel** — despliegue continuo desde `main`
+- **[Astro](https://astro.build)**: generación estática
+- **CSS**: estilos con paleta Catppuccin Mocha/Latte
+- **Vercel**: despliegue continuo desde `main`
 
 ## Desarrollo local
 ```bash

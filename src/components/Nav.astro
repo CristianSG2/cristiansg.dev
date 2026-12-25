@@ -1,119 +1,131 @@
 ---
+const links = [
+  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#contacto', label: 'Contacto' },
+];
 ---
 
-<nav>
-  <div class="container nav-inner">
-    <a href="#inicio" class="logo" aria-label="Inicio">
-      <span class="mono">csg<span class="cursor">_</span></span>
-    </a>
+<header class="nav-wrap">
+  <nav aria-label="Principal">
+    <a href="#inicio" class="logo mono" aria-label="Inicio">csg<span class="cursor">_</span></a>
 
     <ul class="nav-links">
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#contacto">Contacto</a></li>
+      {links.map((l) => (
+        <li><a href={l.href} data-nav={l.href.slice(1)}>{l.label}</a></li>
+      ))}
     </ul>
 
-    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-      <!-- Sun (visible in dark mode) -->
-      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" type="button">
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4"/>
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
       </svg>
-      <!-- Moon (visible in light mode) -->
-      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>
       </svg>
     </button>
-  </div>
-</nav>
+  </nav>
+</header>
 
 <script>
-  const toggle = document.getElementById('themeToggle');
-  toggle?.addEventListener('click', () => {
-    const html = document.documentElement;
+  const html = document.documentElement;
+  document.getElementById('themeToggle')?.addEventListener('click', () => {
     const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
-    localStorage.setItem('csg-theme', next);
+    try { localStorage.setItem('csg-theme', next); } catch {}
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#1e1e2e' : '#eff1f5');
+  });
+
+  // Active section highlight
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => links.set(a.dataset.nav!, a));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          links.get(e.target.id)?.setAttribute('aria-current', 'true');
+        }
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
+  links.forEach((_, id) => {
+    const s = document.getElementById(id);
+    if (s) io.observe(s);
   });
 </script>
 
 <style>
-  nav {
+  .nav-wrap {
     position: fixed;
-    top: 0;
+    top: 14px;
     left: 0;
     right: 0;
     z-index: 100;
-    background: color-mix(in srgb, var(--bg) 75%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    transition: background 0.3s;
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+    pointer-events: none;
   }
-
-  .nav-inner {
+  nav {
+    pointer-events: auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: 64px;
+    gap: 1.5rem;
+    padding: 0.45rem 0.55rem 0.45rem 1.25rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-card) 70%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.45);
   }
-
   .logo {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
     font-weight: 500;
     color: var(--accent);
     letter-spacing: 0.05em;
-    transition: opacity 0.2s;
+    font-size: 0.95rem;
   }
-  .logo:hover { opacity: 0.7; }
+  .cursor { animation: blink 1.2s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 
-  .cursor {
-    animation: blink 1.2s step-end infinite;
-    opacity: 1;
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-
-  .nav-links {
-    display: flex;
-    list-style: none;
-    gap: 2rem;
-  }
-
+  .nav-links { display: flex; list-style: none; gap: 0.25rem; }
   .nav-links a {
-    font-size: 0.88rem;
-    font-weight: 400;
+    display: block;
+    font-size: 0.86rem;
     color: var(--subtext0);
-    transition: color 0.2s;
-    letter-spacing: 0.01em;
+    padding: 0.45rem 0.9rem;
+    border-radius: 100px;
+    transition: color 0.2s, background 0.2s;
   }
   .nav-links a:hover { color: var(--text); }
+  .nav-links a[aria-current='true'] {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
 
   .theme-toggle {
-    background: none;
+    background: var(--bg-subtle);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.45rem;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
     cursor: pointer;
-    color: var(--subtext0);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s, border-color 0.2s;
+    color: var(--subtext1);
+    display: grid;
+    place-items: center;
+    transition: color 0.2s, transform 0.3s;
   }
-  .theme-toggle:hover {
-    color: var(--text);
-    border-color: var(--surface1);
-  }
-
-  /* Show correct icon based on theme */
-  [data-theme="dark"]  .icon-moon { display: none; }
-  [data-theme="light"] .icon-sun  { display: none; }
+  .theme-toggle:hover { color: var(--accent); transform: rotate(20deg); }
+  :global([data-theme='dark']) .icon-moon { display: none; }
+  :global([data-theme='light']) .icon-sun { display: none; }
 
   @media (max-width: 600px) {
-    .nav-links { display: none; }
+    .nav-links a { padding: 0.4rem 0.55rem; font-size: 0.78rem; }
+    nav { gap: 0.4rem; padding-left: 0.9rem; }
+    .logo { display: none; }
   }
 </style>

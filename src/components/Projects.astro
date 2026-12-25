@@ -1,467 +1,115 @@
 ---
+import { projects } from '../data/projects';
 ---
 
 <section id="proyectos">
   <div class="container">
-    <span class="section-label">Proyectos</span>
-    <h2 class="section-title">Lo que construyo</h2>
+    <span class="section-label reveal">Proyectos</span>
+    <h2 class="section-title reveal">Lo que <span class="grad-text italic">construyo</span></h2>
 
-    <div class="projects-list">
-    <div class="project-card">
-      <!-- Gradient top border -->
-      <div class="card-accent" aria-hidden="true"></div>
-
-      <div class="card-body">
-        <div class="project-header">
-          <div>
-            <span class="project-type mono">Proyecto personal en producción</span>
-            <h3 class="project-name">ReadOn</h3>
-            <p class="project-tagline">Letterboxd, pero para libros.</p>
+    <div class="stack">
+      {projects.map((p, i) => (
+        <article class="card" style={`--a:var(--${p.accent}); --i:${i}`}>
+          <div class="card-inner">
+            <div class="glow" aria-hidden="true"></div>
+            <div class="card-main">
+              <div class="top">
+                <span class="idx serif">{String(i + 1).padStart(2, '0')}</span>
+                <span class="badge mono"><i></i>En producción</span>
+              </div>
+              <h3 class="name">{p.name}</h3>
+              <p class="tagline">{p.tagline}</p>
+              <p class="desc">{p.description}</p>
+              <ul class="tech">
+                {p.tech.map((t) => <li class="mono">{t}</li>)}
+              </ul>
+              <div class="links">
+                <a href={p.demo} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic" style="background:var(--a);border-color:var(--a)">
+                  Demo en vivo <span aria-hidden="true">↗</span>
+                </a>
+                <a href={p.repo} target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <ol class="highlights">
+              {p.highlights.map((h, n) => (
+                <li><span class="mono num">0{n + 1}</span><span>{h}</span></li>
+              ))}
+            </ol>
           </div>
-          <div class="project-links">
-            <a
-              href="https://readon.cristiansg.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Demo en vivo ↗
-            </a>
-            <a
-              href="https://github.com/CristianSG2/ReadOn"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-ghost btn-sm"
-            >
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <p class="project-description">
-          Aplicación web de seguimiento y reseña de lecturas con autenticación propia, gestión de
-          usuarios, integración con la Google Books API, sistema de temas Catppuccin
-          (Mocha&nbsp;dark&nbsp;/&nbsp;Latte&nbsp;light), control de estado de lectura, ratings y
-          reseñas, tests automatizados y seeders de demo.
-        </p>
-
-        <div class="project-tech">
-          <span>Laravel 11</span>
-          <span>PHP 8.2</span>
-          <span>PostgreSQL</span>
-          <span>Blade</span>
-          <span>SCSS + Vite</span>
-          <span>Docker / DDEV</span>
-          <span>Google Books API</span>
-        </div>
-
-        <div class="highlights">
-          <div class="highlight">
-            <span class="mono num">01</span>
-            <span>Sistema de temas Catppuccin con toggle dark/light persistente</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">02</span>
-            <span>Autenticación manual sin dependencias externas — sin Jetstream ni Breeze</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">03</span>
-            <span>Integración completa con Google Books API para búsqueda y metadatos</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">04</span>
-            <span>Tests automatizados y seeders de datos de demo incluidos</span>
-          </div>
-        </div>
-      </div>
+        </article>
+      ))}
     </div>
-
-    <div class="project-card">
-      <div class="card-accent" aria-hidden="true"></div>
-
-      <div class="card-body">
-        <div class="project-header">
-          <div>
-            <span class="project-type mono">Proyecto personal en producción</span>
-            <h3 class="project-name">Ledgr</h3>
-            <p class="project-tagline">Tus finanzas, sin hojas de cálculo.</p>
-          </div>
-          <div class="project-links">
-            <a
-              href="https://ledgr.cristiansg.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Demo en vivo ↗
-            </a>
-            <a
-              href="https://github.com/CristianSG2/ledgr"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-ghost btn-sm"
-            >
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <p class="project-description">
-          Gestor de finanzas personales full-stack: cuentas de usuario con JWT, CRUD de
-          transacciones, presupuestos mensuales con alertas por color, gastos e ingresos
-          recurrentes con generación automática, y dashboard con gráficas y estadísticas.
-          La demo incluye un usuario showcase con datos de ejemplo reales.
-        </p>
-
-        <div class="project-tech">
-          <span>React 18</span>
-          <span>TypeScript</span>
-          <span>Vite</span>
-          <span>Spring Boot 3</span>
-          <span>Java 21</span>
-          <span>PostgreSQL</span>
-          <span>Flyway</span>
-          <span>Railway</span>
-        </div>
-
-        <div class="highlights">
-          <div class="highlight">
-            <span class="mono num">01</span>
-            <span>71 tests: 50 en backend (JUnit 5, Mockito, MockMvc) y 21 en frontend (Vitest, Testing Library)</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">02</span>
-            <span>JWT con userId extraído siempre del token, nunca del body de la petición</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">03</span>
-            <span>Presupuestos mensuales con alertas por color según el porcentaje consumido</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">04</span>
-            <span>Recurrentes con generación automática lazy al entrar en cada mes</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-accent" aria-hidden="true"></div>
-
-      <div class="card-body">
-        <div class="project-header">
-          <div>
-            <span class="project-type mono">Proyecto personal en producción</span>
-            <h3 class="project-name">Efeméride Diaria</h3>
-            <p class="project-tagline">Cada día un evento histórico. Adivina el año.</p>
-          </div>
-          <div class="project-links">
-            <a
-              href="https://efemeride.cristiansg.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Demo en vivo ↗
-            </a>
-            <a
-              href="https://github.com/CristianSG2/efemeride"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-ghost btn-sm"
-            >
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <p class="project-description">
-          Juego web diario al estilo Wordle: un evento histórico real con foto y pista de texto,
-          y tienes que adivinar en qué año ocurrió. El contenido se renueva cada día de forma
-          automática, sin intervención manual y sin base de datos.
-        </p>
-
-        <div class="project-tech">
-          <span>React 18</span>
-          <span>TypeScript</span>
-          <span>Vite</span>
-          <span>Node</span>
-          <span>GitHub Actions</span>
-        </div>
-
-        <div class="highlights">
-          <div class="highlight">
-            <span class="mono num">01</span>
-            <span>Job diario por cron que consulta la API de Wikipedia y filtra por relevancia (pageviews) y calidad de imagen</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">02</span>
-            <span>Enmascarado de años en el texto de la pista para no hacer spoiler de la respuesta</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">03</span>
-            <span>Sin base de datos: los datos se sirven como JSON estático</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">04</span>
-            <span>Partida, racha y récord persistidos en localStorage; tests con Vitest</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-accent" aria-hidden="true"></div>
-
-      <div class="card-body">
-        <div class="project-header">
-          <div>
-            <span class="project-type mono">Proyecto personal en producción</span>
-            <h3 class="project-name">rutameteo</h3>
-            <p class="project-tagline">El tiempo por tramos en tu ruta.</p>
-          </div>
-          <div class="project-links">
-            <a
-              href="https://rutameteo.cristiansg.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Demo en vivo ↗
-            </a>
-            <a
-              href="https://github.com/CristianSG2/rutameteo"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-ghost btn-sm"
-            >
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <p class="project-description">
-          Aplicación web que muestra el pronóstico del tiempo en cada tramo de tu ruta de
-          conducción. Introduce origen, destino y hora de salida, y la app calcula la ruta real
-          por carretera, estima la hora de llegada a cada punto y consulta el tiempo que hará
-          allí a esa hora exacta.
-        </p>
-
-        <div class="project-tech">
-          <span>Vue 3</span>
-          <span>Vite</span>
-          <span>Leaflet.js</span>
-          <span>SCSS</span>
-          <span>Open-Meteo API</span>
-          <span>OSRM API</span>
-        </div>
-
-        <div class="highlights">
-          <div class="highlight">
-            <span class="mono num">01</span>
-            <span>Ruta real por carretera con tiempos de llegada precisos tramo a tramo</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">02</span>
-            <span>Pronóstico del tiempo por tramo: temperatura, lluvia, viento y visibilidad</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">03</span>
-            <span>Autocompletado de direcciones con soporte de calles y puntos de interés</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">04</span>
-            <span>0 backends propios, 0 API keys — todo corre en el cliente</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-accent" aria-hidden="true"></div>
-
-      <div class="card-body">
-        <div class="project-header">
-          <div>
-            <span class="project-type mono">Proyecto personal en producción</span>
-            <h3 class="project-name">SurtiGo</h3>
-            <p class="project-tagline">La gasolinera o el punto de carga más barato, cerca de ti.</p>
-          </div>
-          <div class="project-links">
-            <a
-              href="https://surtigo.cristiansg.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Demo en vivo ↗
-            </a>
-            <a
-              href="https://github.com/CristianSG2/surtigo"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-ghost btn-sm"
-            >
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <p class="project-description">
-          Comparador de precios de gasolineras y puntos de recarga eléctrica cercanos, con
-          geolocalización, mapa interactivo y filtros dinámicos por combustible, marca, tipo de
-          conector y potencia.
-        </p>
-
-        <div class="project-tech">
-          <span>Vue 3</span>
-          <span>Vite</span>
-          <span>TypeScript</span>
-          <span>Leaflet</span>
-          <span>Vercel Functions</span>
-        </div>
-
-        <div class="highlights">
-          <div class="highlight">
-            <span class="mono num">01</span>
-            <span>Geolocalización del usuario para mostrar primero las opciones más cercanas</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">02</span>
-            <span>Mapa interactivo con Leaflet y filtros dinámicos por combustible, marca, tipo de conector y potencia</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">03</span>
-            <span>Comparativa de precios para elegir la opción más barata, tanto en combustión como en eléctrico</span>
-          </div>
-          <div class="highlight">
-            <span class="mono num">04</span>
-            <span>Backend serverless con Vercel Functions, sin infraestructura propia que mantener</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div><!-- /projects-list -->
   </div>
 </section>
 
 <style>
-  .projects-list {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-  }
+  .stack { display: flex; flex-direction: column; gap: 2rem; }
 
-  .project-card {
+  .card {
+    position: sticky;
+    top: calc(84px + var(--i) * 14px);
+    border-radius: 28px;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 20px;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.5);
     overflow: hidden;
-    position: relative;
+    transition: border-color 0.3s;
   }
+  .card::before {
+    content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--a), transparent 80%);
+  }
+  .card:hover { border-color: color-mix(in srgb, var(--a) 55%, var(--border)); }
+  .glow {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+    background: radial-gradient(560px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--a) 14%, transparent), transparent 65%);
+  }
+  .card:hover .glow { opacity: 1; }
 
-  .card-accent {
-    height: 2px;
-    background: linear-gradient(90deg, var(--mauve), var(--blue), var(--teal));
-  }
+  .card-inner { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; padding: 2.75rem; }
+  .card-main { min-width: 0; }
 
-  .card-body {
-    padding: 2.5rem 3rem;
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+  .idx { font-size: 1.1rem; color: var(--a); }
+  .serif { font-family: 'DM Serif Display', serif; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--subtext1); border: 1px solid var(--border); padding: 0.3rem 0.75rem; border-radius: 100px;
   }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
-  .project-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-bottom: 1.75rem;
-    flex-wrap: wrap;
-  }
+  .name { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 400; color: var(--text); margin-bottom: 0.6rem; }
+  .tagline { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.25rem; color: var(--a); margin-bottom: 1.25rem; }
+  .desc { color: var(--subtext1); line-height: 1.8; margin-bottom: 1.5rem; max-width: 36rem; }
 
-  .project-type {
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .project-name {
-    font-size: clamp(2.5rem, 6vw, 4rem);
-    font-weight: 800;
-    background: linear-gradient(135deg, var(--mauve), var(--blue));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-
-  .project-tagline {
-    color: var(--subtext0);
-    font-size: 1rem;
-  }
-
-  .project-links {
-    display: flex;
-    gap: 0.75rem;
-    flex-shrink: 0;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    padding-top: 0.25rem;
-  }
-
-  .project-description {
-    color: var(--subtext1);
-    font-size: 1.05rem;
-    line-height: 1.78;
-    margin-bottom: 1.75rem;
-    max-width: 820px;
-  }
-
-  .project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .project-tech span {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    padding: 0.28rem 0.75rem;
-    border-radius: 100px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    color: var(--subtext1);
-  }
+  .tech { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin-bottom: 1.75rem; }
+  .tech li { font-size: 0.72rem; padding: 0.28rem 0.7rem; border-radius: 100px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--subtext1); }
+  .links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
   .highlights {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
-    border-top: 1px solid var(--border);
-    padding-top: 2rem;
+    list-style: none; display: flex; flex-direction: column; gap: 0.25rem;
+    border-left: 1px solid var(--border); padding-left: 2.5rem; align-self: center;
   }
+  .highlights li { display: flex; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px dashed var(--border); font-size: 0.93rem; color: var(--subtext1); line-height: 1.55; }
+  .highlights li:last-child { border-bottom: 0; }
+  .num { color: var(--a); font-size: 0.75rem; padding-top: 0.2rem; }
 
-  .highlight {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    font-size: 0.9rem;
-    color: var(--subtext1);
-    line-height: 1.55;
+  @media (max-width: 960px) {
+    .card { position: relative; top: 0; }
+    .card-inner { grid-template-columns: 1fr; gap: 2rem; padding: 1.75rem; }
+    .highlights { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 1.25rem; }
   }
-
-  .num {
-    color: var(--accent);
-    font-size: 0.78rem;
-    flex-shrink: 0;
-    margin-top: 0.1rem;
-  }
-
-  @media (max-width: 640px) {
-    .card-body { padding: 1.75rem 1.5rem; }
-  }
+  @media (max-height: 760px) { .card { position: relative; top: 0; } }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.card').forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--x', `${e.clientX - r.left}px`);
+      c.style.setProperty('--y', `${e.clientY - r.top}px`);
+    });
+  });
+</script>
