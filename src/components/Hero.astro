@@ -1,11 +1,4 @@
 ---
-const stats = [
-  { n: 5, label: 'proyectos en producción' },
-  { n: 87, label: 'tests escritos' },
-  { n: 3, label: 'stacks distintos' },
-  { n: 7, label: 'años en entornos 24/7' },
-];
-
 const tabs = [
   {
     file: '~/ledgr/BudgetService.java',
@@ -76,8 +69,8 @@ const tabs = [
         </p>
 
         <p class="hero-lead reveal" style="--d:.42s">
-          Vengo de apagar fuegos en redes 24/7 y ahora construyo aplicaciones completas: de la base
-          de datos al deploy. Cinco proyectos reales, online y con tests.
+          Vengo del mundo de las redes y el soporte, y ahora construyo aplicaciones completas: de la
+          base de datos al deploy. Cinco proyectos reales, online y con tests.
         </p>
 
         <div class="hero-ctas reveal" style="--d:.5s">
@@ -105,14 +98,6 @@ const tabs = [
       </div>
     </div>
 
-    <dl class="stats reveal" style="--d:.55s">
-      {stats.map((s) => (
-        <div class="stat">
-          <dt class="mono">{s.label}</dt>
-          <dd class="serif-num" data-count={s.n}>{s.n}</dd>
-        </div>
-      ))}
-    </dl>
   </div>
 </section>
 
@@ -208,31 +193,12 @@ const tabs = [
   .caret { display: inline-block; width: 8px; height: 1em; background: var(--accent); vertical-align: -2px; animation: blink 1s step-end infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  /* Stats */
-  .stats {
-    margin-top: 4.5rem;
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--border); border-radius: 20px;
-    background: color-mix(in srgb, var(--bg-card) 65%, transparent);
-    backdrop-filter: blur(10px);
-    overflow: hidden;
-  }
-  .stat { padding: 1.5rem 1.75rem; border-right: 1px solid var(--border); display: flex; flex-direction: column-reverse; gap: 0.25rem; }
-  .stat:last-child { border-right: 0; }
-  .stat dt { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .serif-num { font-family: 'DM Serif Display', serif; font-size: 2.8rem; line-height: 1; color: var(--text); }
-
   @media (max-width: 960px) {
     .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
     .terminal { transform: none !important; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stat:nth-child(2) { border-right: 0; }
-    .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--border); }
   }
   @media (max-width: 480px) {
     .term-body { font-size: 0.7rem; padding: 1rem; }
-    .stat { padding: 1.1rem 1.2rem; }
-    .serif-num { font-size: 2.2rem; }
   }
 </style>
 
@@ -309,23 +275,4 @@ const tabs = [
     roleEl.style.transition = 'opacity .25s';
   }
 
-  // Count-up stats
-  const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-  const co = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      co.unobserve(e.target);
-      const el = e.target as HTMLElement;
-      const end = Number(el.dataset.count);
-      if (reduce) return;
-      const t0 = performance.now();
-      const tick = (t: number) => {
-        const p = Math.min(1, (t - t0) / 1400);
-        el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 4))));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.6 });
-  counters.forEach((c) => { if (!reduce) c.textContent = '0'; co.observe(c); });
 </script>
